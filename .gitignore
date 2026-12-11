@@ -4,6 +4,9 @@ bin/
 bin-int/
 Impact/vendor/glm/
 
+# Impact Engine files
+*.log
+
 # Files
 *.user
 .gitignore

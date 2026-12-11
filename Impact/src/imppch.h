@@ -1,5 +1,13 @@
 #pragma once
 
+#include "Impact/Core/PlatformDetection.h"
+
+#ifdef IMP_PLATFORM_WINDOWS
+	#ifndef NOMINMAX
+		#define NOMINMAX
+	#endif
+#endif
+
 #include <iostream>
 #include <memory>
 #include <utility>
@@ -13,7 +21,11 @@
 #include <unordered_map>
 #include <unordered_set>
 
-#include "Impact/Logger.h"
+#include "Impact/Core/Core.h"
+
+#include "Impact/Core/Logger.h"
+
+#include "Impact/Debug/Instrumentor.h"
 
 #ifdef IMP_PLATFORM_WINDOWS
 	#include <Windows.h>

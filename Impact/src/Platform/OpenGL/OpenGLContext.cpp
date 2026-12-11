@@ -1,9 +1,8 @@
 #include "imppch.h"
-#include "OpenGLContext.h"
+#include "Platform/OpenGL/OpenGLContext.h"
 
 #include <GLFW/glfw3.h>
 #include <glad/glad.h>
-#include <GL/GL.h>
 
 namespace Impact {
 
@@ -15,6 +14,8 @@ namespace Impact {
 
 	void OpenGLContext::Init()
 	{
+		IMP_PROFILE_FUNCTION();
+
 		glfwMakeContextCurrent(m_WindowHandle);
 		int status = gladLoadGLLoader((GLADloadproc)glfwGetProcAddress);
 		IMP_CORE_ASSERT(status, "Failed to initialize Glad!");
@@ -24,18 +25,13 @@ namespace Impact {
 		IMP_CORE_INFO("  Renderer: {0}", (const char*)glGetString(GL_RENDERER));
 		IMP_CORE_INFO("  Version: {0}", (const char*)glGetString(GL_VERSION));
 
-	#ifdef IMP_ENABLE_ASSERTS
-		int versionMajor;
-		int versionMinor;
-		glGetIntegerv(GL_MAJOR_VERSION, &versionMajor);
-		glGetIntegerv(GL_MINOR_VERSION, &versionMinor);
-
-		IMP_CORE_ASSERT(versionMajor > 4 || (versionMajor == 4 && versionMinor >= 5), "Impact Engine requires at least OpenGL version 4.5!");
-	#endif
+		IMP_CORE_ASSERT(GLVersion.major > 4 || (GLVersion.major == 4 && GLVersion.minor >= 5), "Impact Engine requires at least OpenGL version 4.5!");
 	}
 
 	void OpenGLContext::SwapBuffers()
 	{
+		IMP_PROFILE_FUNCTION();
+
 		glfwSwapBuffers(m_WindowHandle);
 	}
 

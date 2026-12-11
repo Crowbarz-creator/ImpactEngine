@@ -21,5 +21,7 @@ private:
 	Impact::Ref<Impact::VertexArray> m_SquareVA;
 	Impact::Ref<Impact::Shader> m_FlatColorShader;
 
+	Impact::Ref<Impact::Texture2D> m_CheckerboardTexture;
+
 	glm::vec4 m_SquareColor = { 0.2f, 0.3f, 0.8f, 1.0f };
 };

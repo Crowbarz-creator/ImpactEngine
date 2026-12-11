@@ -1,7 +1,9 @@
 #pragma once
 
-#include "imppch.h"
-#include "../Impact/Core.h"
+#include <functional>
+
+#include "Impact/Debug/Instrumentor.h"
+#include "../Impact/Core/Core.h"
 
 namespace Impact {
 
@@ -30,9 +32,11 @@ namespace Impact {
 
 #define EVENT_CLASS_CATEGORY(category) virtual int GetCategoryFlags() const override { return category; }
 
-	class IMPACT_API Event
+	class Event
 	{
 	public:
+		virtual ~Event() = default;
+
 		bool Handled = false;
 
 		virtual EventType GetEventType() const = 0;
@@ -40,7 +44,7 @@ namespace Impact {
 		virtual int GetCategoryFlags() const = 0;
 		virtual std::string ToString() const { return GetName(); }
 
-		inline bool IsInCategory(EventCategory category)
+		 bool IsInCategory(EventCategory category)
 		{
 			return GetCategoryFlags() & category;
 		}

@@ -13,11 +13,17 @@
     <Filter Include="src\Impact\Core">
       <UniqueIdentifier>{B29B6B15-1E27-D9D9-2738-5CCE934235DA}</UniqueIdentifier>
     </Filter>
+    <Filter Include="src\Impact\Debug">
+      <UniqueIdentifier>{106DEBC2-FC65-0A15-2598-EF9911F0E920}</UniqueIdentifier>
+    </Filter>
     <Filter Include="src\Impact\ImGui">
       <UniqueIdentifier>{C4D749C3-B0D0-6815-D902-4E9AC55A4821}</UniqueIdentifier>
     </Filter>
     <Filter Include="src\Impact\Renderer">
       <UniqueIdentifier>{00D83DA1-6C39-1BAF-F5A6-61616107526E}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Impact\Scene">
+      <UniqueIdentifier>{B7CFF9C3-A3C8-1816-CCFA-FD9AB852F821}</UniqueIdentifier>
     </Filter>
     <Filter Include="src\Platform">
       <UniqueIdentifier>{21CA02E5-0D2D-9289-B6B2-CA3FA2F45D0C}</UniqueIdentifier>
@@ -69,40 +75,49 @@
     <ClInclude Include="src\Impact.h">
       <Filter>src</Filter>
     </ClInclude>
-    <ClInclude Include="src\Impact\Application.h">
-      <Filter>src\Impact</Filter>
+    <ClInclude Include="src\Impact\Core\Application.h">
+      <Filter>src\Impact\Core</Filter>
     </ClInclude>
-    <ClInclude Include="src\Impact\Core.h">
-      <Filter>src\Impact</Filter>
+    <ClInclude Include="src\Impact\Core\Core.h">
+      <Filter>src\Impact\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Impact\Core\EntryPoint.h">
+      <Filter>src\Impact\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Impact\Core\Input.h">
+      <Filter>src\Impact\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Impact\Core\Layer.h">
+      <Filter>src\Impact\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Impact\Core\LayerStack.h">
+      <Filter>src\Impact\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Impact\Core\Logger.h">
+      <Filter>src\Impact\Core</Filter>
     </ClInclude>
     <ClInclude Include="src\Impact\Core\Timestep.h">
       <Filter>src\Impact\Core</Filter>
     </ClInclude>
-    <ClInclude Include="src\Impact\EntryPoint.h">
-      <Filter>src\Impact</Filter>
+    <ClInclude Include="src\Impact\Core\Window.h">
+      <Filter>src\Impact\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Impact\Debug\Instrumentor.h">
+      <Filter>src\Impact\Debug</Filter>
     </ClInclude>
     <ClInclude Include="src\Impact\ImGui\ImGuiLayer.h">
       <Filter>src\Impact\ImGui</Filter>
     </ClInclude>
-    <ClInclude Include="src\Impact\Input.h">
-      <Filter>src\Impact</Filter>
-    </ClInclude>
     <ClInclude Include="src\Impact\KeyCodes.h">
       <Filter>src\Impact</Filter>
     </ClInclude>
-    <ClInclude Include="src\Impact\Layer.h">
-      <Filter>src\Impact</Filter>
-    </ClInclude>
-    <ClInclude Include="src\Impact\LayerStack.h">
-      <Filter>src\Impact</Filter>
-    </ClInclude>
-    <ClInclude Include="src\Impact\Logger.h">
-      <Filter>src\Impact</Filter>
-    </ClInclude>
-    <ClInclude Include="src\Impact\MouseButtonCodes.h">
+    <ClInclude Include="src\Impact\MouseCodes.h">
       <Filter>src\Impact</Filter>
     </ClInclude>
     <ClInclude Include="src\Impact\Renderer\Buffer.h">
+      <Filter>src\Impact\Renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Impact\Renderer\FrameBuffer.h">
       <Filter>src\Impact\Renderer</Filter>
     </ClInclude>
     <ClInclude Include="src\Impact\Renderer\GraphicsContext.h">
@@ -120,6 +135,9 @@
     <ClInclude Include="src\Impact\Renderer\Renderer.h">
       <Filter>src\Impact\Renderer</Filter>
     </ClInclude>
+    <ClInclude Include="src\Impact\Renderer\Renderer2D.h">
+      <Filter>src\Impact\Renderer</Filter>
+    </ClInclude>
     <ClInclude Include="src\Impact\Renderer\RendererAPI.h">
       <Filter>src\Impact\Renderer</Filter>
     </ClInclude>
@@ -132,13 +150,19 @@
     <ClInclude Include="src\Impact\Renderer\VertexArray.h">
       <Filter>src\Impact\Renderer</Filter>
     </ClInclude>
-    <ClInclude Include="src\Impact\Window.h">
-      <Filter>src\Impact</Filter>
+    <ClInclude Include="src\Impact\Scene\Components.h">
+      <Filter>src\Impact\Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Impact\Scene\Scene.h">
+      <Filter>src\Impact\Scene</Filter>
     </ClInclude>
     <ClInclude Include="src\Platform\OpenGL\OpenGLBuffer.h">
       <Filter>src\Platform\OpenGL</Filter>
     </ClInclude>
     <ClInclude Include="src\Platform\OpenGL\OpenGLContext.h">
+      <Filter>src\Platform\OpenGL</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Platform\OpenGL\OpenGLFrameBuffer.h">
       <Filter>src\Platform\OpenGL</Filter>
     </ClInclude>
     <ClInclude Include="src\Platform\OpenGL\OpenGLRendererAPI.h">
@@ -152,9 +176,6 @@
     </ClInclude>
     <ClInclude Include="src\Platform\OpenGL\OpenGLVertexArray.h">
       <Filter>src\Platform\OpenGL</Filter>
-    </ClInclude>
-    <ClInclude Include="src\Platform\Windows\WindowsInput.h">
-      <Filter>src\Platform\Windows</Filter>
     </ClInclude>
     <ClInclude Include="src\Platform\Windows\WindowsWindow.h">
       <Filter>src\Platform\Windows</Filter>
@@ -1422,10 +1443,27 @@
     <ClInclude Include="vendor\stb_image\stb_image.h">
       <Filter>vendor\stb_image</Filter>
     </ClInclude>
+    <ClInclude Include="src\Impact\Scene\Entity.h" />
+    <ClInclude Include="src\Impact\Renderer\Camera.h" />
+    <ClInclude Include="src\Impact\Scene\SceneCamera.h" />
+    <ClInclude Include="src\Impact\Scene\ScriptableEntity.h" />
+    <ClInclude Include="src\Impact\Core\PlatformDetection.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="src\Impact\Application.cpp">
-      <Filter>src\Impact</Filter>
+    <ClCompile Include="src\Impact\Core\Application.cpp">
+      <Filter>src\Impact\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Impact\Core\Layer.cpp">
+      <Filter>src\Impact\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Impact\Core\LayerStack.cpp">
+      <Filter>src\Impact\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Impact\Core\Logger.cpp">
+      <Filter>src\Impact\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Impact\Core\Window.cpp">
+      <Filter>src\Impact\Core</Filter>
     </ClCompile>
     <ClCompile Include="src\Impact\ImGui\ImGuiBuild.cpp">
       <Filter>src\Impact\ImGui</Filter>
@@ -1433,16 +1471,13 @@
     <ClCompile Include="src\Impact\ImGui\ImGuiLayer.cpp">
       <Filter>src\Impact\ImGui</Filter>
     </ClCompile>
-    <ClCompile Include="src\Impact\Layer.cpp">
-      <Filter>src\Impact</Filter>
-    </ClCompile>
-    <ClCompile Include="src\Impact\LayerStack.cpp">
-      <Filter>src\Impact</Filter>
-    </ClCompile>
-    <ClCompile Include="src\Impact\Logger.cpp">
-      <Filter>src\Impact</Filter>
-    </ClCompile>
     <ClCompile Include="src\Impact\Renderer\Buffer.cpp">
+      <Filter>src\Impact\Renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Impact\Renderer\FrameBuffer.cpp">
+      <Filter>src\Impact\Renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Impact\Renderer\GraphicsContext.cpp">
       <Filter>src\Impact\Renderer</Filter>
     </ClCompile>
     <ClCompile Include="src\Impact\Renderer\OrthographicCamera.cpp">
@@ -1457,6 +1492,9 @@
     <ClCompile Include="src\Impact\Renderer\Renderer.cpp">
       <Filter>src\Impact\Renderer</Filter>
     </ClCompile>
+    <ClCompile Include="src\Impact\Renderer\Renderer2D.cpp">
+      <Filter>src\Impact\Renderer</Filter>
+    </ClCompile>
     <ClCompile Include="src\Impact\Renderer\RendererAPI.cpp">
       <Filter>src\Impact\Renderer</Filter>
     </ClCompile>
@@ -1469,10 +1507,16 @@
     <ClCompile Include="src\Impact\Renderer\VertexArray.cpp">
       <Filter>src\Impact\Renderer</Filter>
     </ClCompile>
+    <ClCompile Include="src\Impact\Scene\Scene.cpp">
+      <Filter>src\Impact\Scene</Filter>
+    </ClCompile>
     <ClCompile Include="src\Platform\OpenGL\OpenGLBuffer.cpp">
       <Filter>src\Platform\OpenGL</Filter>
     </ClCompile>
     <ClCompile Include="src\Platform\OpenGL\OpenGLContext.cpp">
+      <Filter>src\Platform\OpenGL</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Platform\OpenGL\OpenGLFrameBuffer.cpp">
       <Filter>src\Platform\OpenGL</Filter>
     </ClCompile>
     <ClCompile Include="src\Platform\OpenGL\OpenGLRendererAPI.cpp">
@@ -1499,5 +1543,7 @@
     <ClCompile Include="vendor\stb_image\stb_image.cpp">
       <Filter>vendor\stb_image</Filter>
     </ClCompile>
+    <ClCompile Include="src\Impact\Scene\Entity.cpp" />
+    <ClCompile Include="src\Impact\Scene\SceneCamera.cpp" />
   </ItemGroup>
 </Project>
