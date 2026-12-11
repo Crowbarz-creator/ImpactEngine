@@ -1,10 +1,8 @@
 # Impact Engine
 
-![Impact](/Resources/Branding/ImpactEngineLogo.png?raw=true "Impact")
+# ![Impact](/Resources/Branding/ImpactEngineLogo.png?raw=true "Impact")
 
 __Impact Engine__ is currently in __early access__ and __under active development__. __Features__ and __APIs may change as development continues__.
-
-**CHANGELOGS:**
 
 - Implemented OpenGL
 - Added blending
@@ -14,6 +12,20 @@ __Impact Engine__ is currently in __early access__ and __under active developmen
 **TUTORIAL**
 
 Just double click gsln.bat, and the solution file will appear.
+
+1. **Running on devices that don't support OpenGL 4.5**
+   - Compile the code.
+   - Install the latest version of Mesa3D and make sure it's the release-msvc branch.
+   - Once installed, extract all of the files from mesa3d-26.2.8-release-msvc/x64 to bin\Debug-windows-x86_64\Sandbox. If you try to run the code from bin\Debug-windows-x86_64\Sandbox, you will get a "Can't find" error.
+   - Create a file called "RunImpactEngine.bat" in the root folder. Paste this in the following file:
+     ```bat
+     @echo off
+     cd /d "%~dp0Sandbox"
+     pause
+     ..\bin\Debug-windows-x86_64\Sandbox\Sandbox.exe
+     ```
+   - Save and close the window.
+   - After that, run the batch file, a window will pop up prompting you to press any key to continue, what you're gonna do is press any key on your keyboard.
 
 __Recommended tips__
 
